@@ -1,0 +1,35 @@
+-- No-Cooldown
+hookfunction(wait, function() return task.wait(1e-30) end)
+
+local plr = game:GetService("Players").LocalPlayer
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name, gui.ResetOnSpawn = "RocketLoopGUI", false
+
+local frame = Instance.new("Frame", gui)
+frame.Size, frame.Position = UDim2.new(0,240,0,70), UDim2.new(0,120,0,120)
+frame.BackgroundColor3, frame.Active, frame.Draggable, frame.BorderSizePixel = Color3.fromRGB(40,40,40), true, true, 0
+Instance.new("UICorner", frame)
+
+local function newBtn(txt, pos, color)
+    local b = Instance.new("TextButton", frame)
+    b.Size, b.Position = UDim2.new(0.5,-5,1,-10), pos
+    b.Text, b.TextColor3, b.BackgroundColor3, b.Font, b.TextSize = txt, Color3.new(1,1,1), color, Enum.Font.GothamBold, 16
+    Instance.new("UICorner", b)
+    return b
+end
+
+local loop = false
+newBtn("ًںں¢ Rocket ON", UDim2.new(0,5,0,5), Color3.fromRGB(20,120,20)).MouseButton1Click:Connect(function() loop = true end)
+newBtn("ًں”´ Rocket OFF", UDim2.new(0.5,0,0,5), Color3.fromRGB(120,20,20)).MouseButton1Click:Connect(function() loop = false end)
+
+game:GetService("RunService").RenderStepped:Connect(function()
+    if loop then
+        local tool = plr.Character and plr.Character:FindFirstChildOfClass("Tool") or plr.Backpack:FindFirstChildOfClass("Tool")
+        local ev = tool and tool:FindFirstChild("BattleRocketEvent")
+        if ev and ev:IsA("RemoteEvent") then
+            for i = 1, 80000 do
+                ev:FireServer(Vector3.new(0,0,0))
+            end
+        end
+    end
+end)
